@@ -45,14 +45,15 @@ function SuccessContent({ searchParams }: { searchParams: { name?: string } }) {
   );
 }
 
-export default function SuccessPage({
+export default async function SuccessPage({
   searchParams,
 }: {
-  searchParams: { name?: string };
+  searchParams: Promise<{ name?: string }>;
 }) {
+  const params = await searchParams;
   return (
     <Suspense fallback={<div>Cargando...</div>}>
-      <SuccessContent searchParams={searchParams} />
+      <SuccessContent searchParams={params} />
     </Suspense>
   );
 }
